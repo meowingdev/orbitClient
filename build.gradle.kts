@@ -1,10 +1,16 @@
 plugins {
     kotlin("jvm") version "2.3.21"
+    id("io.ktor.plugin") version "3.6.0"
+
     application
 }
 
 application {
     mainClass.set("org.orbit.ClientKt")
+}
+
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
 }
 
 java {
@@ -29,6 +35,7 @@ dependencies {
     implementation("io.ktor:ktor-client-core:3.6.0")
     implementation("io.ktor:ktor-client-cio:3.6.0")
     implementation("io.ktor:ktor-client-websockets:3.6.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0-RC")
     runtimeOnly("org.slf4j:slf4j-simple:2.0.19")
     testImplementation(kotlin("test"))
 }
